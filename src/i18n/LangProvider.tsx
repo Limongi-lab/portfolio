@@ -8,8 +8,8 @@ function initialLang(): Lang {
 }
 
 const titles: L = {
-  pt: "Rafael Limongi — Desenvolvedor Fullstack",
-  en: "Rafael Limongi — Fullstack Developer",
+  pt: "Rafael Limongi | Desenvolvedor Fullstack",
+  en: "Rafael Limongi | Fullstack Developer",
 }
 
 export default function LangProvider({ children }: { children: ReactNode }) {

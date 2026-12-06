@@ -25,10 +25,13 @@ export const ui = {
   heroSr: { pt: "desenvolvedor fullstack", en: "fullstack developer" },
   heroLine: { pt: "Desenvolvedor", en: "Developer" },
   heroIntro: {
-    pt: "Construo produtos completos, da modelagem de dados e APIs em Django até a interface em React. Gosto de automação, de dados e, cada vez mais, de redes de computadores.",
-    en: "I build complete products, from data modeling and Django APIs to the React interface. I enjoy automation, data and, more and more, computer networking.",
+    pt: "Construo produtos completos, de APIs em Python e bancos de dados até a interface em React, e hoje meu foco é Engenharia de IA: LLMs, RAG e busca vetorial. Gosto também de automação, dados e de redes de computadores.",
+    en: "I build complete products, from Python APIs and databases to the React interface, and my focus today is AI engineering: LLMs, RAG and vector search. I also enjoy automation, data and computer networking.",
   },
-  heroCardOne: { pt: "APIs, banco de dados e automação", en: "APIs, databases and automation" },
+  heroCardOne: {
+    pt: "IA, APIs, banco de dados e automação",
+    en: "AI, APIs, databases and automation",
+  },
   heroCardTwo: { pt: "React, TypeScript e interfaces", en: "React, TypeScript and interfaces" },
   seeProjects: { pt: "Ver projetos", en: "See projects" },
   seeTools: { pt: "Ver ferramentas", en: "See tools" },
@@ -36,16 +39,16 @@ export const ui = {
   aboutFirst: { pt: "Sobre", en: "About" },
   aboutGhost: { pt: "mim", en: "me" },
   about1: {
-    pt: "Estudo Engenharia de Computação na UNIUBE e Gestão da Informação na UFU, e uso essa combinação para pensar produto de dois lados: como organizar e tratar dados, e como transformar isso em software que alguém realmente usa.",
-    en: "I study Computer Engineering at UNIUBE and Information Management at UFU, and I use that combination to think about products from two sides: how to organize and process data, and how to turn it into software that someone actually uses.",
+    pt: "Estudo Engenharia de Computação na UNIUBE e Gestão da Informação na UFU, e hoje meu foco é Engenharia de IA e backend com Python. Uso essa combinação para pensar produto de dois lados: como organizar e tratar dados, e como transformar isso em software que alguém realmente usa.",
+    en: "I study Computer Engineering at UNIUBE and Information Management at UFU, and today my focus is AI engineering and backend with Python. I use that combination to think about products from two sides: how to organize and process data, and how to turn it into software that someone actually uses.",
   },
   about2: {
     pt: "Passei por prospecção comercial (SDR) antes de migrar para desenvolvimento, e isso trouxe uma vantagem pouco técnica, mas útil: entender o que quem vai usar o produto realmente precisa, antes de escrever a primeira linha de código.",
     en: "I worked in sales prospecting (SDR) before moving into development, which gave me a less technical but useful advantage: understanding what the people who will use the product really need before writing the first line of code.",
   },
   about3: {
-    pt: "Hoje construo projetos completos, do modelo de dados em Django à interface em React, priorizando código que eu mesmo entendo linha por linha e que resolve um problema real, não só um exercício.",
-    en: "Today I build complete projects, from the Django data model to the React interface, favoring code I understand line by line and that solves a real problem, not just an exercise.",
+    pt: "Construo aplicações com LLMs, RAG, embeddings e busca vetorial, além de APIs e sistemas web que já rodam em produção. Gosto de medir o que construo: avalio as respostas da IA em conjuntos separados de teste, escrevo testes automatizados e documento até os experimentos que não funcionaram.",
+    en: "I build applications with LLMs, RAG, embeddings and vector search, plus APIs and web systems that already run in production. I like to measure what I build: I evaluate AI answers on separate test sets, write automated tests and document even the experiments that did not work.",
   },
 
   skillsFirst: { pt: "Minhas", en: "My" },
@@ -67,8 +70,8 @@ export const ui = {
   contactFirst: { pt: "Vamos", en: "Let's" },
   contactGhost: { pt: "conversar?", en: "talk?" },
   contactIntro: {
-    pt: "Aberto a oportunidades como desenvolvedor júnior e a bater um papo sobre os projetos acima.",
-    en: "Open to junior developer opportunities and happy to chat about the projects above.",
+    pt: "Busco estágio ou posição júnior em IA e backend, e topo conversar sobre os projetos acima.",
+    en: "I am looking for an internship or junior role in AI and backend, and happy to chat about the projects above.",
   },
   formName: { pt: "Seu nome", en: "Your name" },
   formEmail: { pt: "Seu email", en: "Your email" },

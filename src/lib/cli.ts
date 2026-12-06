@@ -100,8 +100,8 @@ function about(lang: Lang): string[] {
     ),
     tx(
       lang,
-      "Foco: backend, automação, dados e redes de computadores",
-      "Focus: backend, automation, data and computer networking",
+      "Foco: engenharia de IA, backend com Python, dados e redes de computadores",
+      "Focus: AI engineering, backend with Python, data and computer networking",
     ),
     tx(lang, "Aberto a oportunidades", "Open to opportunities"),
   ]

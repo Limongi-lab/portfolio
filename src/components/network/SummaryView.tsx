@@ -1,5 +1,5 @@
 import { FaArrowUpRightFromSquare, FaGithub, FaLinkedinIn } from "react-icons/fa6"
-import { certificates, journey, profile, projects, skillName, skills } from "../../data/content"
+import { certificates, journey, profile, projects, skillGroups, skillName, skills } from "../../data/content"
 import { vlanNames, type Device } from "../../data/network"
 import { useLang } from "../../i18n/context"
 import { ui } from "../../i18n/ui"
@@ -24,22 +24,34 @@ function About() {
 function Tools() {
   const { lang, t } = useLang()
   return (
-    <ul className="grid grid-cols-2 gap-2">
-      {skills.map((skill) => {
-        const Icon = skillIcons[skill.icon]
-        return (
-          <li key={skill.name} className="flex items-center gap-3 rounded-xl border border-border bg-surface/70 p-2.5">
-            <span className="w-9 h-9 rounded-lg bg-[#f4f4f2] flex items-center justify-center shrink-0">
-              <Icon size={18} style={{ color: skill.color }} />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-sm font-semibold leading-tight">{skillName(skill, lang)}</span>
-              <span className="block text-[11px] text-text-dim truncate">{t(skill.kind)}</span>
-            </span>
-          </li>
-        )
-      })}
-    </ul>
+    <div className="space-y-5">
+      {skillGroups.map((group) => (
+        <div key={group.id}>
+          <p className="text-xs font-semibold mb-2">
+            <span className="text-accent mr-1">+</span>
+            {t(group.label)}
+          </p>
+          <ul className="grid grid-cols-2 gap-2">
+            {skills
+              .filter((skill) => skill.group === group.id)
+              .map((skill) => {
+                const Icon = skillIcons[skill.icon]
+                return (
+                  <li key={skill.name} className="flex items-center gap-3 rounded-xl border border-border bg-surface/70 p-2.5">
+                    <span className="w-9 h-9 rounded-lg bg-[#f4f4f2] flex items-center justify-center shrink-0">
+                      <Icon size={18} style={{ color: skill.color }} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold leading-tight">{skillName(skill, lang)}</span>
+                      <span className="block text-[11px] text-text-dim truncate">{t(skill.kind)}</span>
+                    </span>
+                  </li>
+                )
+              })}
+          </ul>
+        </div>
+      ))}
+    </div>
   )
 }
 

@@ -43,7 +43,10 @@ const along = (from: { x: number; y: number }, to: { x: number; y: number }, dis
   }
 }
 
-const labelDistance = (id: string) => (byId(id)!.kind === "switch" ? 108 : 74)
+const labelDistance = (id: string) => {
+  const kind = byId(id)!.kind
+  return kind === "switch" ? 100 : kind === "l3switch" ? 88 : 62
+}
 
 const labelClass = (side: "bottom" | "left" | "right") =>
   side === "left"

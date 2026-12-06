@@ -14,31 +14,88 @@ export function gmailCompose(subject = "", body = "") {
   return `https://mail.google.com/mail/?${q.toString()}`
 }
 
-export type Skill = { name: string; icon: string; color: string; kind: L; label?: L }
+export type SkillGroup = "ai" | "backend" | "frontend" | "data" | "networks" | "practices" | "tools"
+
+export type Skill = {
+  name: string
+  icon: string
+  color: string
+  kind: L
+  group: SkillGroup
+  label?: L
+}
 
 export const skillName = (skill: Skill, lang: Lang) => (skill.label ? skill.label[lang] : skill.name)
+
+export const skillGroups: { id: SkillGroup; label: L }[] = [
+  { id: "ai", label: { pt: "Inteligência artificial", en: "Artificial intelligence" } },
+  { id: "backend", label: { pt: "Backend", en: "Backend" } },
+  { id: "frontend", label: { pt: "Frontend", en: "Frontend" } },
+  { id: "data", label: { pt: "Dados", en: "Data" } },
+  { id: "networks", label: { pt: "Redes", en: "Networking" } },
+  { id: "practices", label: { pt: "Práticas", en: "Practices" } },
+  { id: "tools", label: { pt: "Ferramentas", en: "Tools" } },
+]
 
 const language: L = { pt: "Linguagem", en: "Language" }
 const database: L = { pt: "Banco de dados", en: "Database" }
 
 export const skills: Skill[] = [
-  { name: "Python", icon: "SiPython", color: "#3776AB", kind: language },
-  { name: "Django", icon: "SiDjango", color: "#44B78B", kind: { pt: "Framework web", en: "Web framework" } },
-  { name: "PostgreSQL", icon: "SiPostgresql", color: "#4169E1", kind: database },
-  { name: "Docker", icon: "SiDocker", color: "#2496ED", kind: { pt: "Containers", en: "Containers" } },
-  { name: "React", icon: "SiReact", color: "#61DAFB", kind: { pt: "Biblioteca de interface", en: "UI library" } },
-  { name: "TypeScript", icon: "SiTypescript", color: "#3178C6", kind: language },
-  { name: "JavaScript", icon: "SiJavascript", color: "#F7DF1E", kind: language },
-  { name: "Node.js", icon: "SiNodedotjs", color: "#83CD29", kind: { pt: "Ambiente de execução", en: "Runtime environment" } },
-  { name: "Java", icon: "FaJava", color: "#F89820", kind: language },
-  { name: "MongoDB", icon: "SiMongodb", color: "#47A248", kind: { pt: "Banco NoSQL", en: "NoSQL database" } },
-  { name: "SQLite", icon: "SiSqlite", color: "#3FA6E8", kind: database },
-  { name: "Git", icon: "SiGit", color: "#F05033", kind: { pt: "Versionamento", en: "Version control" } },
+  { name: "LLMs", icon: "FaBrain", color: "#EE6A3C", group: "ai", kind: { pt: "Modelos de linguagem", en: "Language models" } },
+  { name: "RAG", icon: "FaBookOpen", color: "#8B5CF6", group: "ai", kind: { pt: "Respostas com fontes", en: "Grounded answers" } },
+  { name: "Embeddings", icon: "FaVectorSquare", color: "#3B82F6", group: "ai", kind: { pt: "Representação de texto", en: "Text representation" } },
+  {
+    name: "Busca vetorial",
+    label: { pt: "Busca vetorial", en: "Vector search" },
+    icon: "FaMagnifyingGlass",
+    color: "#06B6D4",
+    group: "ai",
+    kind: { pt: "Recuperação de trechos", en: "Passage retrieval" },
+  },
+  { name: "Reranking", icon: "FaArrowDownWideShort", color: "#10B981", group: "ai", kind: { pt: "Reordenação de resultados", en: "Result reordering" } },
+  {
+    name: "Avaliação de IA",
+    label: { pt: "Avaliação de IA", en: "AI evaluation" },
+    icon: "FaClipboardCheck",
+    color: "#F59E0B",
+    group: "ai",
+    kind: { pt: "Medição de qualidade", en: "Quality measurement" },
+  },
+  { name: "Gemini API", icon: "SiGooglegemini", color: "#8E75B2", group: "ai", kind: { pt: "API de LLM", en: "LLM API" } },
+
+  { name: "Python", icon: "SiPython", color: "#3776AB", group: "backend", kind: language },
+  { name: "FastAPI", icon: "SiFastapi", color: "#009688", group: "backend", kind: { pt: "Framework de APIs", en: "API framework" } },
+  { name: "Django", icon: "SiDjango", color: "#44B78B", group: "backend", kind: { pt: "Framework web", en: "Web framework" } },
+  { name: "Django REST Framework", icon: "SiDjango", color: "#A30000", group: "backend", kind: { pt: "APIs REST", en: "REST APIs" } },
+  {
+    name: "APIs REST",
+    label: { pt: "APIs REST", en: "REST APIs" },
+    icon: "FaPlug",
+    color: "#EE6A3C",
+    group: "backend",
+    kind: { pt: "Arquitetura de APIs", en: "API architecture" },
+  },
+  { name: "Node.js", icon: "SiNodedotjs", color: "#83CD29", group: "backend", kind: { pt: "Ambiente de execução", en: "Runtime environment" } },
+  { name: "Java", icon: "FaJava", color: "#F89820", group: "backend", kind: language },
+
+  { name: "React", icon: "SiReact", color: "#61DAFB", group: "frontend", kind: { pt: "Biblioteca de interface", en: "UI library" } },
+  { name: "TypeScript", icon: "SiTypescript", color: "#3178C6", group: "frontend", kind: language },
+  { name: "JavaScript", icon: "SiJavascript", color: "#F7DF1E", group: "frontend", kind: language },
+  { name: "Tailwind CSS", icon: "SiTailwindcss", color: "#38BDF8", group: "frontend", kind: { pt: "Estilização", en: "Styling" } },
+  { name: "Framer Motion", icon: "SiFramer", color: "#0055FF", group: "frontend", kind: { pt: "Animações", en: "Animations" } },
+
+  { name: "SQL", icon: "FaDatabase", color: "#4479A1", group: "data", kind: language },
+  { name: "PostgreSQL", icon: "SiPostgresql", color: "#4169E1", group: "data", kind: database },
+  { name: "pgvector", icon: "SiPostgresql", color: "#2F4F9E", group: "data", kind: { pt: "Extensão de busca vetorial", en: "Vector search extension" } },
+  { name: "MongoDB", icon: "SiMongodb", color: "#47A248", group: "data", kind: { pt: "Banco NoSQL", en: "NoSQL database" } },
+  { name: "SQLite", icon: "SiSqlite", color: "#3FA6E8", group: "data", kind: database },
+
   {
     name: "Redes de computadores",
     label: { pt: "Redes de computadores", en: "Computer networking" },
     icon: "FaNetworkWired",
     color: "#EE6A3C",
+    group: "networks",
     kind: { pt: "Área de estudo", en: "Area of study" },
   },
   {
@@ -46,6 +103,7 @@ export const skills: Skill[] = [
     label: { pt: "IPv4 e sub-redes", en: "IPv4 and subnetting" },
     icon: "FaEthernet",
     color: "#3FA6E8",
+    group: "networks",
     kind: { pt: "Endereçamento", en: "Addressing" },
   },
   {
@@ -53,13 +111,47 @@ export const skills: Skill[] = [
     label: { pt: "VLANs e roteamento", en: "VLANs and routing" },
     icon: "FaRoute",
     color: "#44B78B",
+    group: "networks",
     kind: { pt: "Switching e roteamento", en: "Switching and routing" },
   },
+  { name: "Cisco Packet Tracer", icon: "FaSitemap", color: "#049FD9", group: "networks", kind: { pt: "Simulação de redes", en: "Network simulation" } },
+
+  { name: "TDD", icon: "FaFlaskVial", color: "#EE6A3C", group: "practices", kind: { pt: "Desenvolvimento guiado por testes", en: "Test-driven development" } },
   {
-    name: "Cisco Packet Tracer",
-    icon: "FaSitemap",
-    color: "#049FD9",
-    kind: { pt: "Simulação de redes", en: "Network simulation" },
+    name: "Testes automatizados",
+    label: { pt: "Testes automatizados", en: "Automated testing" },
+    icon: "FaCircleCheck",
+    color: "#44B78B",
+    group: "practices",
+    kind: { pt: "Qualidade de código", en: "Code quality" },
+  },
+  {
+    name: "Integração contínua",
+    label: { pt: "Integração contínua", en: "Continuous integration" },
+    icon: "FaArrowsRotate",
+    color: "#3178C6",
+    group: "practices",
+    kind: { pt: "Automação de verificações", en: "Automated checks" },
+  },
+
+  { name: "Git", icon: "SiGit", color: "#F05033", group: "tools", kind: { pt: "Versionamento", en: "Version control" } },
+  { name: "GitHub", icon: "SiGithub", color: "#181717", group: "tools", kind: { pt: "Hospedagem de código", en: "Code hosting" } },
+  { name: "GitHub Actions", icon: "SiGithubactions", color: "#2088FF", group: "tools", kind: { pt: "CI/CD", en: "CI/CD" } },
+  { name: "Docker", icon: "SiDocker", color: "#2496ED", group: "tools", kind: { pt: "Containers", en: "Containers" } },
+  { name: "pytest", icon: "SiPytest", color: "#0A9EDC", group: "tools", kind: { pt: "Testes em Python", en: "Python testing" } },
+  { name: "Vitest", icon: "SiVitest", color: "#6E9F18", group: "tools", kind: { pt: "Testes no frontend", en: "Frontend testing" } },
+  { name: "uv", icon: "SiUv", color: "#DE5FE9", group: "tools", kind: { pt: "Gerenciador de pacotes Python", en: "Python package manager" } },
+  { name: "Swagger", icon: "SiSwagger", color: "#6BA81E", group: "tools", kind: { pt: "Documentação de API", en: "API documentation" } },
+  { name: "Cloudinary", icon: "SiCloudinary", color: "#3448C5", group: "tools", kind: { pt: "Armazenamento de imagens", en: "Image storage" } },
+  { name: "Render", icon: "SiRender", color: "#1E9E7F", group: "tools", kind: { pt: "Hospedagem de backend", en: "Backend hosting" } },
+  { name: "Vercel", icon: "SiVercel", color: "#000000", group: "tools", kind: { pt: "Hospedagem de frontend", en: "Frontend hosting" } },
+  {
+    name: "Pacote Office",
+    label: { pt: "Pacote Office", en: "Microsoft Office" },
+    icon: "FaFileLines",
+    color: "#D83B01",
+    group: "tools",
+    kind: { pt: "Documentos e planilhas", en: "Documents and spreadsheets" },
   },
 ]
 
@@ -74,25 +166,47 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "Radar de Vagas Jr Dev",
+    name: "Guia Acadêmico IA",
     description: {
-      pt: "API que coleta vagas reais de dev júnior (Remotive e Adzuna), extrai as tecnologias mais pedidas e calcula o gap entre o mercado e um perfil técnico, com dashboard para acompanhar a demanda ao longo do tempo.",
-      en: "API that collects real junior dev job postings (Remotive and Adzuna), extracts the most requested technologies and calculates the gap between the market and a technical profile, with a dashboard to track demand over time.",
+      pt: "Assistente RAG sobre as normas da graduação da UFU e da UNIUBE. Responde dúvidas sobre trancamento, estágio e aproveitamento de estudos citando artigo e página, e recusa quando a norma não cobre a pergunta. Pipeline completo, com busca vetorial, reranker e validação das citações, avaliado em conjuntos separados de desenvolvimento e teste: 19 de 30 perguntas com a fonte certa e 5 de 5 recusas corretas. Projeto de portfólio, não é canal oficial.",
+      en: "RAG assistant about the undergraduate rules of UFU and UNIUBE. It answers questions about course suspension, internships and credit transfer citing article and page, and refuses when the rules do not cover the question. Full pipeline with vector search, reranker and citation validation, evaluated on separate development and test sets: 19 of 30 questions with the right source and 5 of 5 correct refusals. Portfolio project, not an official channel.",
     },
-    stack: ["Django REST Framework", "PostgreSQL", "Docker", "pytest", "GitHub Actions", "Chart.js"],
-    href: "https://github.com/Limongi-lab/radar-vagas-jrdev",
-    image: "/projects/radar-vagas.png",
+    stack: ["RAG", "FastAPI", "PostgreSQL + pgvector", "Gemini API", "React", "Docker"],
+    href: "https://github.com/Limongi-lab/guia-academico-ia",
+    image: "/projects/guia-academico-ia.png",
     featured: true,
   },
   {
     name: "UFU Mia",
     description: {
-      pt: "Site do Projeto Mia, extensão de proteção animal da UFU, no ar de verdade: gatos para adoção, doação via Pix e um painel de administração com login para a equipe editar fotos e textos sem mexer em código.",
-      en: "Website of Projeto Mia, UFU's animal protection outreach program, live in production: cats up for adoption, donations via Pix and an admin panel with login so the team can edit photos and texts without touching code.",
+      pt: "Site e painel de gestão do Projeto Mia, extensão da UFU de resgate e adoção de gatos, no ar e usado pela equipe. A equipe cadastra os gatos e edita textos e contatos sozinha, sem depender de suporte técnico. API somente leitura com limite de requisições, painel com bloqueio por tentativas de login e varredura automática de vazamentos de segredos.",
+      en: "Website and management panel of Projeto Mia, a UFU outreach program for cat rescue and adoption, live and used by the team. The team registers the cats and edits texts and contacts on its own, without technical support. Read-only API with rate limiting, an admin panel with login lockout and automatic scanning for leaked secrets.",
     },
-    stack: ["Django", "Django REST Framework", "React", "Vite", "Cloudinary", "Vercel", "Render"],
+    stack: [
+      "Django REST Framework",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Cloudinary",
+      "Tailwind CSS",
+      "Framer Motion",
+      "GitHub Actions",
+      "Vercel",
+      "Render",
+    ],
     href: "https://ufumia.vercel.app/",
     image: "/projects/ufu-mia.png",
+    featured: true,
+  },
+  {
+    name: "Radar de Vagas Jr Dev",
+    description: {
+      pt: "API que coleta vagas reais de dev júnior (Remotive e Adzuna), extrai as tecnologias mais pedidas e calcula o gap entre o mercado e um perfil técnico, com dashboard para acompanhar a demanda ao longo do tempo.",
+      en: "API that collects real junior dev job postings (Remotive and Adzuna), extracts the most requested technologies and calculates the gap between the market and a technical profile, with a dashboard to track demand over time.",
+    },
+    stack: ["Django REST Framework", "PostgreSQL", "Docker", "pytest", "GitHub Actions", "Swagger", "Chart.js"],
+    href: "https://github.com/Limongi-lab/radar-vagas-jrdev",
+    image: "/projects/radar-vagas.png",
   },
   {
     name: "Arcano Saber",
@@ -100,7 +214,7 @@ export const projects: Project[] = [
       pt: "Plataforma educacional com narrativa em RPG, sistema de XP e avaliação de respostas por IA. Apresentada na Mostratec da UNIUBE.",
       en: "Educational platform with an RPG narrative, XP system and AI-graded answers. Presented at UNIUBE's Mostratec.",
     },
-    stack: ["React", "Vite", "Node.js", "Express", "MongoDB", "Groq / LLaMA"],
+    stack: ["React", "Vite", "Node.js", "Express", "MongoDB", "Groq / LLaMA", "Resend"],
     href: "https://github.com/Gustacraft45/Plataforma_ebook",
     image: "/projects/arcano-saber.png",
   },
@@ -198,8 +312,8 @@ export const journey: JourneyItem[] = [
     title: { pt: "Estágio comercial (SDR)", en: "Commercial internship (SDR)" },
     place: "Septem Capulus",
     description: {
-      pt: "Desenvolvimento de comunicação e relacionamento com clientes, hoje aplicado para entender melhor o que quem usa um produto realmente precisa.",
-      en: "Built communication and client relationship skills, which I now use to better understand what the people using a product actually need.",
+      pt: "Prospecção ativa e qualificação de leads para o mercado jurídico, com segmentação de perfil e abordagem personalizada por canais digitais. Bati as metas mensais de prospecção de forma consistente.",
+      en: "Active prospecting and lead qualification for the legal market, with profile segmentation and personalized outreach through digital channels. I consistently hit the monthly prospecting goals.",
     },
   },
   {
@@ -217,6 +331,6 @@ export const journey: JourneyItem[] = [
 ]
 
 export const typedWords: Record<Lang, string[]> = {
-  pt: ["Fullstack", "Backend", "Redes", "Django+React", "Automação", "Dados"],
-  en: ["Fullstack", "Backend", "Networking", "Django+React", "Automation", "Data"],
+  pt: ["Fullstack", "IA", "RAG", "Backend", "Redes", "Django+React", "Automação", "Dados"],
+  en: ["Fullstack", "AI", "RAG", "Backend", "Networking", "Django+React", "Automation", "Data"],
 }
