@@ -60,7 +60,7 @@ function ProjectView({ index }: { index: number }) {
   const project = projects[index]
   return (
     <div>
-      <div className="h-36 rounded-xl overflow-hidden bg-surface-2 mb-4">
+      <div className={`rounded-xl overflow-hidden bg-surface-2 mb-4 ${project.wide ? "aspect-[2/1]" : "h-36"}`}>
         <img
           src={project.image}
           alt={`${t(ui.shotAlt)} ${project.name}`}

@@ -28,11 +28,11 @@ export default function ProfileCard() {
         />
       </svg>
 
-      <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-accent">
+      <div className="relative rounded-2xl overflow-hidden aspect-square bg-accent">
         <img
           src="/rafael.jpg"
           alt="Rafael Limongi"
-          className="w-full h-full object-cover object-[50%_30%]"
+          className="w-full h-full object-cover object-[50%_35%]"
         />
       </div>
 

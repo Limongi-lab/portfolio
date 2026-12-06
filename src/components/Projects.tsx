@@ -16,9 +16,13 @@ export default function Projects() {
               href={project.href}
               target="_blank"
               rel="noreferrer"
-              className="group flex flex-col sm:flex-row gap-5 rounded-2xl border border-border bg-surface/70 p-4 transition-colors hover:border-accent"
+              className={`group flex flex-col ${project.wide ? "" : "sm:flex-row"} gap-5 rounded-2xl border border-border bg-surface/70 p-4 transition-colors hover:border-accent`}
             >
-              <div className="sm:w-48 shrink-0 h-36 sm:h-auto sm:min-h-32 rounded-xl overflow-hidden bg-surface-2">
+              <div
+                className={`shrink-0 rounded-xl overflow-hidden bg-surface-2 ${
+                  project.wide ? "w-full aspect-[2/1]" : "sm:w-48 h-36 sm:h-auto sm:min-h-32"
+                }`}
+              >
                 <img
                   src={project.image}
                   alt={`${t(ui.shotAlt)} ${project.name}`}

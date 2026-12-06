@@ -162,6 +162,7 @@ export type Project = {
   href: string
   image: string
   featured?: boolean
+  wide?: boolean
 }
 
 export const projects: Project[] = [
@@ -175,6 +176,7 @@ export const projects: Project[] = [
     href: "https://github.com/Limongi-lab/guia-academico-ia",
     image: "/projects/guia-academico-ia.png",
     featured: true,
+    wide: true,
   },
   {
     name: "UFU Mia",
