@@ -1,8 +1,9 @@
-import { useRef } from "react"
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa6"
+import { useCallback, useRef, useState } from "react"
+import { FaChevronLeft, FaChevronRight, FaMagnifyingGlassPlus } from "react-icons/fa6"
 import { certificates } from "../data/content"
 import { useLang } from "../i18n/context"
 import { ui } from "../i18n/ui"
+import CertificateLightbox from "./CertificateLightbox"
 import SectionHeading from "./SectionHeading"
 
 const arrowClass =
@@ -11,6 +12,8 @@ const arrowClass =
 export default function Certificates() {
   const { t } = useLang()
   const trackRef = useRef<HTMLUListElement>(null)
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const close = useCallback(() => setOpenIndex(null), [])
 
   const scroll = (dir: 1 | -1) => {
     const el = trackRef.current
@@ -26,25 +29,37 @@ export default function Certificates() {
         ref={trackRef}
         className="no-scrollbar flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth"
       >
-        {certificates.map((cert) => (
+        {certificates.map((cert, index) => (
           <li
             key={cert.title.pt}
             className="snap-start shrink-0 w-64 rounded-2xl border border-border bg-surface/70 overflow-hidden transition-colors hover:border-accent"
           >
-            {cert.image && (
-              <div className="h-40 bg-surface-2 overflow-hidden">
-                <img
-                  src={cert.image}
-                  alt={`${t(ui.certAlt)}: ${t(cert.title)}`}
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
-            <div className="p-4">
-              <p className="text-xs text-accent2 mb-1">{t(cert.issuer)}</p>
-              <h3 className="font-display font-medium text-sm leading-snug">{t(cert.title)}</h3>
-            </div>
+            <button
+              type="button"
+              onClick={() => setOpenIndex(index)}
+              aria-label={`${t(ui.certEnlarge)}: ${t(cert.title)}`}
+              className="group block w-full text-left"
+            >
+              {cert.image && (
+                <span className="relative block h-40 bg-surface-2 overflow-hidden">
+                  <img
+                    src={cert.image}
+                    alt=""
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/40 transition-colors">
+                    <span className="w-11 h-11 rounded-full bg-accent text-[#111] flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:scale-100 transition-all duration-200">
+                      <FaMagnifyingGlassPlus size={16} aria-hidden="true" />
+                    </span>
+                  </span>
+                </span>
+              )}
+              <span className="block p-4">
+                <span className="block text-xs text-accent2 mb-1">{t(cert.issuer)}</span>
+                <span className="block font-display font-medium text-sm leading-snug">{t(cert.title)}</span>
+              </span>
+            </button>
           </li>
         ))}
       </ul>
@@ -57,6 +72,8 @@ export default function Certificates() {
           <FaChevronRight size={13} />
         </button>
       </div>
+
+      <CertificateLightbox items={certificates} index={openIndex} onClose={close} onChange={setOpenIndex} />
     </section>
   )
 }

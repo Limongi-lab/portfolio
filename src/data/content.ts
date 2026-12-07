@@ -235,6 +235,19 @@ const bradesco: L = {
 
 export const certificates: Certificate[] = [
   {
+    title: { pt: "Capacita+: Construa com o Gemini", en: "Capacita+: Build with Gemini" },
+    issuer: { pt: "Google Cloud", en: "Google Cloud" },
+    image: "/certs/google-capacita.png",
+  },
+  {
+    title: {
+      pt: "Simplifica Inteligência Artificial Express",
+      en: "Simplifica Artificial Intelligence Express",
+    },
+    issuer: { pt: "Simplifica Treinamentos", en: "Simplifica Treinamentos" },
+    image: "/certs/simplifica-ia.png",
+  },
+  {
     title: { pt: "SiSconec.TA 2026", en: "SiSconec.TA 2026" },
     issuer: { pt: "Extensão UFU (FEMEC)", en: "UFU Extension Program (FEMEC)" },
     image: "/certs/ufu-sisconecta.png",
@@ -246,11 +259,6 @@ export const certificates: Certificate[] = [
     },
     issuer: { pt: "Extensão UFU (IME)", en: "UFU Extension Program (IME)" },
     image: "/certs/ufu-manim.png",
-  },
-  {
-    title: { pt: "Capacita+: Construa com o Gemini", en: "Capacita+: Build with Gemini" },
-    issuer: { pt: "Google Cloud", en: "Google Cloud" },
-    image: "/certs/google-capacita.png",
   },
   {
     title: { pt: "Introdução à Administração", en: "Introduction to Business Administration" },
@@ -288,14 +296,6 @@ export const certificates: Certificate[] = [
     },
     issuer: bradesco,
     image: "/certs/bradesco-projeto-estruturas.png",
-  },
-  {
-    title: {
-      pt: "Simplifica Inteligência Artificial Express",
-      en: "Simplifica Artificial Intelligence Express",
-    },
-    issuer: { pt: "Simplifica Treinamentos", en: "Simplifica Treinamentos" },
-    image: "/certs/simplifica-ia.png",
   },
 ]
 

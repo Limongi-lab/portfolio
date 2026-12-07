@@ -1,9 +1,11 @@
+import { useCallback, useState } from "react"
 import { FaArrowUpRightFromSquare, FaGithub, FaLinkedinIn } from "react-icons/fa6"
 import { certificates, journey, profile, projects, skillGroups, skillName, skills } from "../../data/content"
 import { vlanNames, type Device } from "../../data/network"
 import { useLang } from "../../i18n/context"
 import { ui } from "../../i18n/ui"
 import { byId, neighborsOf, prefixToMask } from "../../lib/netsim"
+import CertificateLightbox from "../CertificateLightbox"
 import Contact from "../Contact"
 import { skillIcons } from "../skillIcons"
 import DeviceIcon from "./DeviceIcon"
@@ -116,25 +118,32 @@ function Journey() {
 
 function Certs() {
   const { t } = useLang()
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const close = useCallback(() => setOpenIndex(null), [])
   return (
-    <ul className="space-y-2">
-      {certificates.map((cert) => (
-        <li key={cert.title.pt} className="flex items-center gap-3 rounded-xl border border-border bg-surface/70 p-2.5">
-          {cert.image && (
-            <img
-              src={cert.image}
-              alt={`${t(ui.certAlt)}: ${t(cert.title)}`}
-              loading="lazy"
-              className="w-14 h-10 rounded-md object-cover shrink-0"
-            />
-          )}
-          <span className="min-w-0">
-            <span className="block text-sm font-medium leading-snug">{t(cert.title)}</span>
-            <span className="block text-[11px] text-accent2">{t(cert.issuer)}</span>
-          </span>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="space-y-2">
+        {certificates.map((cert, index) => (
+          <li key={cert.title.pt}>
+            <button
+              type="button"
+              onClick={() => setOpenIndex(index)}
+              aria-label={`${t(ui.certEnlarge)}: ${t(cert.title)}`}
+              className="w-full flex items-center gap-3 rounded-xl border border-border bg-surface/70 p-2.5 text-left hover:border-accent transition-colors"
+            >
+              {cert.image && (
+                <img src={cert.image} alt="" loading="lazy" className="w-14 h-10 rounded-md object-cover shrink-0" />
+              )}
+              <span className="min-w-0">
+                <span className="block text-sm font-medium leading-snug">{t(cert.title)}</span>
+                <span className="block text-[11px] text-accent2">{t(cert.issuer)}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <CertificateLightbox items={certificates} index={openIndex} onClose={close} onChange={setOpenIndex} />
+    </>
   )
 }
 

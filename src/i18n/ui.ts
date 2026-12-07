@@ -224,4 +224,6 @@ export const ui = {
     en: "Delivered: PC0 to SRV-MIA in {n} hops.",
   },
   miniPick: { pt: "Toque em um dispositivo para ver o que ele guarda.", en: "Tap a device to see what it holds." },
+  certEnlarge: { pt: "Ampliar certificado", en: "Enlarge certificate" },
+  certNewTab: { pt: "Abrir imagem em nova aba", en: "Open image in new tab" },
 } satisfies Record<string, L>
