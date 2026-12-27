@@ -121,7 +121,7 @@ function projectsTable(lang: Lang): string[] {
 function skillsList(): string[] {
   return [
     "!",
-    ...skills.map((s) => `tool ${skillName(s, "en").toLowerCase().padEnd(24)}! ${s.kind.en.toLowerCase()}`),
+    ...skills.map((s) => `tool ${skillName(s, "en").toLowerCase().padEnd(30)}! ${s.kind.en.toLowerCase()}`),
     "!",
   ]
 }

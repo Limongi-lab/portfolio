@@ -41,6 +41,29 @@ const language: L = { pt: "Linguagem", en: "Language" }
 const database: L = { pt: "Banco de dados", en: "Database" }
 
 export const skills: Skill[] = [
+  {
+    name: "Inteligência Artificial (IA)",
+    label: { pt: "Inteligência Artificial (IA)", en: "Artificial Intelligence (AI)" },
+    icon: "FaMicrochip",
+    color: "#EE6A3C",
+    group: "ai",
+    kind: { pt: "Fundamentos e aplicações", en: "Fundamentals and applications" },
+  },
+  {
+    name: "Machine learning",
+    icon: "FaGears",
+    color: "#14B8A6",
+    group: "ai",
+    kind: { pt: "Aprendizado de máquina", en: "Learning from data" },
+  },
+  {
+    name: "IA generativa",
+    label: { pt: "IA generativa", en: "Generative AI" },
+    icon: "FaWandMagicSparkles",
+    color: "#EC4899",
+    group: "ai",
+    kind: { pt: "Geração de texto e conteúdo", en: "Text and content generation" },
+  },
   { name: "LLMs", icon: "FaBrain", color: "#EE6A3C", group: "ai", kind: { pt: "Modelos de linguagem", en: "Language models" } },
   { name: "RAG", icon: "FaBookOpen", color: "#8B5CF6", group: "ai", kind: { pt: "Respostas com fontes", en: "Grounded answers" } },
   { name: "Embeddings", icon: "FaVectorSquare", color: "#3B82F6", group: "ai", kind: { pt: "Representação de texto", en: "Text representation" } },
@@ -62,6 +85,13 @@ export const skills: Skill[] = [
     kind: { pt: "Medição de qualidade", en: "Quality measurement" },
   },
   { name: "Gemini API", icon: "SiGooglegemini", color: "#8E75B2", group: "ai", kind: { pt: "API de LLM", en: "LLM API" } },
+  {
+    name: "AI Agents",
+    icon: "FaRobot",
+    color: "#6366F1",
+    group: "ai",
+    kind: { pt: "Agentes de IA", en: "Autonomous AI agents" },
+  },
 
   { name: "Python", icon: "SiPython", color: "#3776AB", group: "backend", kind: language },
   { name: "FastAPI", icon: "SiFastapi", color: "#009688", group: "backend", kind: { pt: "Framework de APIs", en: "API framework" } },
@@ -77,6 +107,7 @@ export const skills: Skill[] = [
   },
   { name: "Node.js", icon: "SiNodedotjs", color: "#83CD29", group: "backend", kind: { pt: "Ambiente de execução", en: "Runtime environment" } },
   { name: "Java", icon: "FaJava", color: "#F89820", group: "backend", kind: language },
+  { name: "Spring", icon: "SiSpringboot", color: "#6DB33F", group: "backend", kind: { pt: "Framework Java (Spring Boot)", en: "Java framework (Spring Boot)" } },
 
   { name: "React", icon: "SiReact", color: "#61DAFB", group: "frontend", kind: { pt: "Biblioteca de interface", en: "UI library" } },
   { name: "TypeScript", icon: "SiTypescript", color: "#3178C6", group: "frontend", kind: language },
@@ -116,6 +147,14 @@ export const skills: Skill[] = [
   },
   { name: "Cisco Packet Tracer", icon: "FaSitemap", color: "#049FD9", group: "networks", kind: { pt: "Simulação de redes", en: "Network simulation" } },
 
+  {
+    name: "Programação orientada a objetos",
+    label: { pt: "Programação orientada a objetos", en: "Object-oriented programming" },
+    icon: "FaCubes",
+    color: "#F89820",
+    group: "practices",
+    kind: { pt: "Paradigma de programação", en: "Programming paradigm" },
+  },
   { name: "TDD", icon: "FaFlaskVial", color: "#EE6A3C", group: "practices", kind: { pt: "Desenvolvimento guiado por testes", en: "Test-driven development" } },
   {
     name: "Testes automatizados",
@@ -234,6 +273,11 @@ const bradesco: L = {
 }
 
 export const certificates: Certificate[] = [
+  {
+    title: { pt: "Itaú - Java com Inteligência Artificial", en: "Itaú - Java with Artificial Intelligence" },
+    issuer: { pt: "Itaú e DIO (45 horas)", en: "Itaú and DIO (45 hours)" },
+    image: "/certs/itau-dio-java-ia.png",
+  },
   {
     title: { pt: "Capacita+: Construa com o Gemini", en: "Capacita+: Build with Gemini" },
     issuer: { pt: "Google Cloud", en: "Google Cloud" },
