@@ -19,7 +19,15 @@ const items: Item[] = [
   { id: "contato", label: ui.navContact, icon: FaRegEnvelope },
 ]
 
-export default function Nav({ mode, onModeChange }: { mode: Mode; onModeChange: (mode: Mode) => void }) {
+export default function Nav({
+  mode,
+  page,
+  onModeChange,
+}: {
+  mode: Mode
+  page: string
+  onModeChange: (mode: Mode) => void
+}) {
   const { t } = useLang()
   const [active, setActive] = useState("topo")
 
@@ -36,7 +44,7 @@ export default function Nav({ mode, onModeChange }: { mode: Mode; onModeChange: 
     )
     sections.forEach((s) => observer.observe(s))
     return () => observer.disconnect()
-  }, [mode])
+  }, [mode, page])
 
   return (
     <>

@@ -1,5 +1,6 @@
-import { FaArrowUpRightFromSquare } from "react-icons/fa6"
+import { FaArrowRight, FaArrowUpRightFromSquare, FaFolderOpen } from "react-icons/fa6"
 import { projects } from "../data/content"
+import { allProjects } from "../data/projects"
 import { useLang } from "../i18n/context"
 import { ui } from "../i18n/ui"
 import SectionHeading from "./SectionHeading"
@@ -62,6 +63,27 @@ export default function Projects() {
           </li>
         ))}
       </ul>
+
+      <a
+        href="#todos-projetos"
+        className="group mt-6 flex items-center gap-4 rounded-2xl border-2 border-accent bg-surface/80 p-5 transition-transform hover:-translate-y-1"
+      >
+        <span className="w-12 h-12 rounded-xl bg-accent text-[#111] flex items-center justify-center shrink-0">
+          <FaFolderOpen size={20} aria-hidden="true" />
+        </span>
+        <span className="min-w-0">
+          <span className="block font-display font-semibold text-lg leading-snug">
+            {t(ui.projectsMore)}
+            <span className="ml-2 text-sm font-normal text-text-dim">
+              {t(ui.projectsCount).replace("{n}", String(allProjects.length))}
+            </span>
+          </span>
+          <span className="block text-sm text-text-dim leading-snug mt-0.5">{t(ui.projectsMoreHint)}</span>
+        </span>
+        <span className="ml-auto w-10 h-10 rounded-full bg-accent text-[#111] flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-1">
+          <FaArrowRight size={14} aria-hidden="true" />
+        </span>
+      </a>
     </section>
   )
 }
