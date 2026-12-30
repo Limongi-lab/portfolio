@@ -2,7 +2,8 @@ import { devices, links, vlanNames, type Device, type Iface } from "../data/netw
 import type { Lang } from "../i18n/context"
 import { subnet } from "./subnet"
 
-const tx = (lang: Lang, pt: string, en: string) => (lang === "pt" ? pt : en)
+const tx = (lang: Lang, pt: string, en: string, es: string) =>
+  lang === "pt" ? pt : lang === "es" ? es : en
 
 export const byId = (id: string) => devices.find((d) => d.id === id)
 export const isInfra = (d: Device) => d.kind === "router" || d.kind === "l3switch" || d.kind === "switch"
@@ -77,7 +78,7 @@ const baseTtl = (d: Device) => (isInfra(d) || d.kind === "cloud" ? 255 : d.kind 
 export function pingLines(src: Device, dst: Device, lang: Lang): string[] {
   const path = findPath(src.id, dst.id)
   const ip = primaryIp(dst)
-  if (!path) return [tx(lang, `Falha: sem rota para ${ip}`, `Failed: no route to ${ip}`)]
+  if (!path) return [tx(lang, `Falha: sem rota para ${ip}`, `Failed: no route to ${ip}`, `Fallo: sin ruta hacia ${ip}`)]
   const between = path.slice(1, -1).map((id) => byId(id)!).filter(isL3).length
   const ttl = baseTtl(dst) - between
   const ms = Math.max(1, Math.ceil((path.length - 1) / 2))
@@ -101,7 +102,7 @@ function hopIp(d: Device, previousIp: string): string {
 export function tracerouteLines(src: Device, dst: Device, lang: Lang): string[] {
   const path = findPath(src.id, dst.id)
   const target = primaryIp(dst)
-  if (!path) return [tx(lang, `Falha: sem rota para ${target}`, `Failed: no route to ${target}`)]
+  if (!path) return [tx(lang, `Falha: sem rota para ${target}`, `Failed: no route to ${target}`, `Fallo: sin ruta hacia ${target}`)]
   const lines = [`Tracing route to ${target} over a maximum of 30 hops:`, ""]
   let previousIp = primaryIp(src)
   let hop = 1
@@ -127,7 +128,7 @@ export function ipInterfaceBrief(d: Device): string[] {
 }
 
 export function ipRoute(d: Device, lang: Lang): string[] {
-  if (d.kind === "switch") return [tx(lang, "% Roteamento IP não habilitado", "% IP routing not enabled")]
+  if (d.kind === "switch") return [tx(lang, "% Roteamento IP não habilitado", "% IP routing not enabled", "% Enrutamiento IP no habilitado")]
   const lines = ["Codes: C - connected, S - static, * - candidate default", ""]
   if (d.gateway) {
     lines.push(`Gateway of last resort is ${d.gateway} to network 0.0.0.0`, "")

@@ -25,7 +25,7 @@ const categoryIcons: Record<ProjectCategory, IconType> = {
 export default function AllProjects() {
   const { t } = useLang()
   const [filter, setFilter] = useState<ProjectCategory | "all">("all")
-  const shown = allProjects.filter((p) => filter === "all" || p.category === filter)
+  const shown = allProjects.filter((p) => filter === "all" || p.categories.includes(filter))
 
   const chip = (active: boolean) =>
     `rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
@@ -71,14 +71,14 @@ export default function AllProjects() {
             onClick={() => setFilter(id)}
             className={chip(filter === id)}
           >
-            {t(label)} ({allProjects.filter((p) => p.category === id).length})
+            {t(label)} ({allProjects.filter((p) => p.categories.includes(id)).length})
           </button>
         ))}
       </div>
 
       <ul className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
         {shown.map((project) => {
-          const Icon = categoryIcons[project.category]
+          const Icon = categoryIcons[project.categories[0]]
           return (
             <li
               key={project.id}
@@ -92,7 +92,7 @@ export default function AllProjects() {
                 {project.image ? (
                   <img
                     src={project.image}
-                    alt={project.name}
+                    alt={t(project.name)}
                     loading="lazy"
                     className={`w-full h-full ${
                       project.imageFit === "contain" ? "object-contain" : "object-cover object-top"
@@ -105,7 +105,7 @@ export default function AllProjects() {
 
               <div className="flex flex-col flex-1 p-5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-display font-semibold text-lg leading-tight">{project.name}</h2>
+                  <h2 className="font-display font-semibold text-lg leading-tight">{t(project.name)}</h2>
                   {project.featured && (
                     <span className="rounded-full bg-lime px-2.5 py-0.5 text-[11px] font-semibold text-[#111]">
                       {t(ui.featured)}

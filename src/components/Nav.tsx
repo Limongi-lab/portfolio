@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { FaAward, FaCode, FaHouse, FaRegEnvelope, FaRoute, FaToolbox, FaUser } from "react-icons/fa6"
+import { FaAward, FaCode, FaHouse, FaNetworkWired, FaRegEnvelope, FaRoute, FaToolbox, FaUser } from "react-icons/fa6"
 import type { IconType } from "react-icons"
 import { useLang, type L } from "../i18n/context"
 import { ui } from "../i18n/ui"
@@ -16,6 +16,7 @@ const items: Item[] = [
   { id: "projetos", label: ui.navProjects, icon: FaCode },
   { id: "trajetoria", label: ui.navJourney, icon: FaRoute },
   { id: "certificados", label: ui.navCerts, icon: FaAward },
+  { id: "rede", label: ui.navNetwork, icon: FaNetworkWired },
   { id: "contato", label: ui.navContact, icon: FaRegEnvelope },
 ]
 
@@ -82,10 +83,10 @@ export default function Nav({
                     href={`#${id}`}
                     aria-label={t(label)}
                     aria-current={isActive ? "true" : undefined}
-                    className={`flex items-center gap-2 h-10 rounded-full text-sm font-medium transition-all duration-300 ${
+                    className={`flex items-center gap-2 h-9 sm:h-10 rounded-full text-sm font-medium transition-all duration-300 ${
                       isActive
-                        ? "bg-accent text-[#111] px-3.5"
-                        : "w-10 justify-center text-text-dim hover:text-text hover:bg-surface-2"
+                        ? "bg-accent text-[#111] px-3 sm:px-3.5"
+                        : "w-9 sm:w-10 justify-center text-text-dim hover:text-text hover:bg-surface-2"
                     }`}
                   >
                     <Icon size={15} />

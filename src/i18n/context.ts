@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react"
 
-export type Lang = "pt" | "en"
-export type L = { pt: string; en: string }
+export type Lang = "pt" | "en" | "es"
+export type L = Record<Lang, string>
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (text: L) => string }
 

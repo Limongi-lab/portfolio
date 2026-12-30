@@ -194,7 +194,7 @@ function Neighbors({ device, onOpen }: { device: Device; onOpen: (id: string) =>
                 <span className="min-w-0">
                   <span className="block font-mono text-[11px] font-semibold uppercase">{peer.host}</span>
                   <span className="block text-[10px] text-text-dim truncate">
-                    {n.local} to {n.remote}
+                    {n.local} → {n.remote}
                   </span>
                 </span>
               </button>

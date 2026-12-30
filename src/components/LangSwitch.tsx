@@ -44,9 +44,32 @@ function UsaFlag() {
   )
 }
 
+function SpainFlag() {
+  return (
+    <svg viewBox="0 0 32 32" className="w-full h-full" aria-hidden="true">
+      <defs>
+        <clipPath id="flag-es">
+          <circle cx="16" cy="16" r="16" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#flag-es)">
+        <rect width="32" height="32" fill="#aa151b" />
+        <rect y="8" width="32" height="16" fill="#f1bf00" />
+        <path
+          d="M9.5 12.5h6v4.4c0 1.9-1.2 3.2-3 3.7-1.8-.5-3-1.8-3-3.7z"
+          fill="#aa151b"
+          stroke="#8a6d00"
+          strokeWidth="0.6"
+        />
+      </g>
+    </svg>
+  )
+}
+
 const options: { lang: Lang; label: string; Flag: () => React.JSX.Element }[] = [
   { lang: "pt", label: "Português (Brasil)", Flag: BrazilFlag },
   { lang: "en", label: "English", Flag: UsaFlag },
+  { lang: "es", label: "Español", Flag: SpainFlag },
 ]
 
 export default function LangSwitch() {
@@ -68,7 +91,7 @@ export default function LangSwitch() {
             aria-label={label}
             aria-pressed={active}
             title={label}
-            className={`w-7 h-7 rounded-full overflow-hidden transition-all duration-200 ${
+            className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full overflow-hidden transition-all duration-200 ${
               active
                 ? "ring-2 ring-accent ring-offset-2 ring-offset-surface scale-105"
                 : "opacity-50 hover:opacity-100"

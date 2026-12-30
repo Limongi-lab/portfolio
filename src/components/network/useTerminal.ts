@@ -9,7 +9,12 @@ type Session = { lines: TerminalLine[]; privileged: boolean }
 const welcome = (lang: Lang): TerminalLine => ({
   id: 0,
   kind: "out",
-  text: lang === "pt" ? 'Digite "help" para ver os comandos.' : 'Type "help" to see the commands.',
+  text:
+    lang === "pt"
+      ? 'Digite "help" para ver os comandos.'
+      : lang === "es"
+        ? 'Escribe "help" para ver los comandos.'
+        : 'Type "help" to see the commands.',
 })
 
 export function useTerminal(lang: Lang, onGoto: (id: string) => void, onClose: () => void) {

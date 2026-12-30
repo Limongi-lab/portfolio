@@ -67,11 +67,12 @@ export const canvas = { width: 1400, height: 650 }
 
 export const vlanNames: Record<number, string> = { 10: "DATA", 20: "SERVERS", 99: "ADMIN" }
 
-const projectLabel = (index: number): L => ({ pt: projects[index].name, en: projects[index].name })
+const projectLabel = (index: number): L => ({ pt: projects[index].name, en: projects[index].name, es: projects[index].name })
 
 const serverRole: L = {
   pt: "Servidor de aplicação (VLAN 20). Este projeto roda aqui.",
   en: "Application server (VLAN 20). This project runs here.",
+  es: "Servidor de aplicaciones (VLAN 20). Este proyecto corre aquí.",
 }
 
 export const devices: Device[] = [
@@ -85,6 +86,7 @@ export const devices: Device[] = [
     role: {
       pt: "Provedor de internet. É por aqui que GitHub e LinkedIn chegam até você.",
       en: "Internet provider. This is how GitHub and LinkedIn reach you.",
+      es: "Proveedor de internet. Por aquí llegan GitHub y LinkedIn hasta ti.",
     },
     x: 140,
     y: 85,
@@ -101,6 +103,7 @@ export const devices: Device[] = [
     role: {
       pt: "Roteador de borda. Liga a rede do portfólio à Internet e é o ponto de partida.",
       en: "Edge router. Connects the portfolio network to the Internet and is the starting point.",
+      es: "Router de borde. Conecta la red del portafolio con Internet y es el punto de partida.",
     },
     x: 440,
     y: 85,
@@ -126,6 +129,7 @@ export const devices: Device[] = [
     role: {
       pt: "Switch de núcleo (camada 3). Roteia entre as VLANs e conecta tudo. Aqui ficam as tecnologias que eu uso.",
       en: "Core layer 3 switch. Routes between VLANs and connects everything. This is where the technologies I use live.",
+      es: "Switch de núcleo de capa 3. Enruta entre las VLANs y conecta todo. Aquí viven las tecnologías que uso.",
     },
     x: 740,
     y: 85,
@@ -146,10 +150,11 @@ export const devices: Device[] = [
     kind: "switch",
     view: "infra",
     category: "network",
-    label: { pt: "Switch de acesso", en: "Access switch" },
+    label: { pt: "Switch de acesso", en: "Access switch", es: "Switch de acceso" },
     role: {
       pt: "Switch de acesso. Conecta as estações da VLAN de dados (10) e da administração (99).",
       en: "Access switch. Connects the data VLAN (10) and admin VLAN (99) workstations.",
+      es: "Switch de acceso. Conecta las estaciones de la VLAN de datos (10) y de la VLAN de administración (99).",
     },
     x: 360,
     y: 325,
@@ -171,10 +176,11 @@ export const devices: Device[] = [
     kind: "switch",
     view: "infra",
     category: "network",
-    label: { pt: "Switch de servidores", en: "Server switch" },
+    label: { pt: "Switch de servidores", en: "Server switch", es: "Switch de servidores" },
     role: {
       pt: "Switch dos servidores (VLAN 20). Cada projeto roda em um servidor ligado aqui.",
       en: "Server switch (VLAN 20). Each project runs on a server connected here.",
+      es: "Switch de los servidores (VLAN 20). Cada proyecto corre en un servidor conectado aquí.",
     },
     x: 1035,
     y: 325,
@@ -201,6 +207,7 @@ export const devices: Device[] = [
     role: {
       pt: "Estação de trabalho do Rafael (VLAN 10). Quem eu sou.",
       en: "Rafael's workstation (VLAN 10). Who I am.",
+      es: "Estación de trabajo de Rafael (VLAN 10). Quién soy.",
     },
     x: 150,
     y: 520,
@@ -218,6 +225,7 @@ export const devices: Device[] = [
     role: {
       pt: "Laptop de estudos (VLAN 10). Minha formação e experiência.",
       en: "Study laptop (VLAN 10). My education and experience.",
+      es: "Laptop de estudios (VLAN 10). Mi formación y experiencia.",
     },
     x: 290,
     y: 520,
@@ -232,7 +240,7 @@ export const devices: Device[] = [
     view: "contact",
     category: "end",
     label: ui.devContact,
-    role: { pt: "Telefone IP (VLAN 10). Fale comigo.", en: "IP phone (VLAN 10). Talk to me." },
+    role: { pt: "Telefone IP (VLAN 10). Fale comigo.", en: "IP phone (VLAN 10). Talk to me.", es: "Teléfono IP (VLAN 10). Habla conmigo." },
     x: 430,
     y: 520,
     cli: true,
@@ -249,6 +257,7 @@ export const devices: Device[] = [
     role: {
       pt: "Estação de administração (VLAN 99). Ferramentas de rede, como a calculadora de sub-redes.",
       en: "Admin workstation (VLAN 99). Network tools, like the subnet calculator.",
+      es: "Estación de administración (VLAN 99). Herramientas de red, como la calculadora de subredes.",
     },
     x: 570,
     y: 520,
@@ -326,6 +335,7 @@ export const devices: Device[] = [
     role: {
       pt: "Servidor de arquivos (VLAN 20). Guarda os certificados.",
       en: "File server (VLAN 20). Stores the certificates.",
+      es: "Servidor de archivos (VLAN 20). Guarda los certificados.",
     },
     x: 1315,
     y: 520,
